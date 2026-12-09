@@ -1,0 +1,25 @@
+{
+  "slug": "founder-hunter",
+  "title": "FOUNDER HUNTER \u2014 One-Click Outreach Engine",
+  "description": "Autonomous founder discovery, deep research, personalized /before funnel creation & outreach engine powered by Plunder & Riffle MCP, Exa research, Google Places API, and X founder search.",
+  "version": 38,
+  "visibility": "private",
+  "permissions": [
+    "fetch:http",
+    "read:appdata",
+    "write:appdata",
+    "read:secrets"
+  ],
+  "schedule": [
+    {
+      "script": "runHunterPipeline",
+      "cron": "0 6 * * *",
+      "enabled": true
+    }
+  ],
+  "scripts": [
+    "runHunterPipeline",
+    "manageProspect",
+    "agent37Worker"
+  ]
+}
