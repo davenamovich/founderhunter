@@ -1,2 +1,6 @@
 # Archive of the source export
 *.zip
+
+# Dependencies and generated typecheck wrappers
+node_modules/
+.typecheck/

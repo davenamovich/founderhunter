@@ -1,0 +1,13 @@
+{
+  "name": "founder-hunter",
+  "version": "38.0.0",
+  "private": true,
+  "description": "FOUNDER HUNTER - autonomous founder discovery, research and outreach engine (Bankr app).",
+  "type": "module",
+  "scripts": {
+    "typecheck": "node tools/typecheck.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
