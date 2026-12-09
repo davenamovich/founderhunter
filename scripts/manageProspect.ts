@@ -2,7 +2,7 @@
 // Handles autonomous discovery, deep research, P&R /before generation, outreach drafting & sending
 const action = args?.action || "list";
 
-let prospects = await appKV.get("prospects_snapshot") || [];
+let prospects: Prospect[] = await appKV.get<Prospect[]>("prospects_snapshot") || [];
 let metrics = await appKV.get("metrics_snapshot") || {
   discovered: 0, qualified: 0, pagesCreated: 0, emailsDrafted: 0,
   emailsSent: 0, dmsSent: 0, repliesReceived: 0, meetingsBooked: 0,
@@ -23,7 +23,7 @@ const fakeKeywords = ["agentsync", "opspilot", "flowstate audio", "shipfast sdk"
 let scrubbed = false;
 
 // 1. Filter out all synthetic and mock seeds
-const cleanProspects = [];
+const cleanProspects: Prospect[] = [];
 for (const item of prospects) {
   const cLower = (item.company || "").toLowerCase();
   const isFake = fakeKeywords.some(fk => cLower.includes(fk) || item.id.includes(fk));
@@ -157,7 +157,7 @@ if (scrubbed) {
   await appKV.set("metrics_snapshot", metrics);
 }
 
-function logActivity(type, message, prospectId = null) {
+function logActivity(type: string, message: string, prospectId: string | null = null) {
   activities.unshift({
     id: "act_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6),
     type,
@@ -184,7 +184,7 @@ function updateMetrics() {
   metrics.updatedAt = Date.now();
 }
 
-function extractMcpPayload(resp) {
+function extractMcpPayload(resp: any): any {
   if (!resp) return null;
   const res = resp.result || resp;
   if (res.structuredContent && typeof res.structuredContent === "object") {
@@ -324,7 +324,7 @@ if (action === "deep_research") {
     hunterKey = await secrets.get("HUNTER_API_KEY");
   } catch(e) {}
 
-  let searchResults = [];
+  let searchResults: any[] = [];
   if (exaKey && exaKey.trim()) {
     try {
       const q = `"${p.company}" ("${p.founder}" OR founder OR CEO OR co-founder) product launch funding`;
@@ -457,7 +457,7 @@ if (action === "batch_deep_research") {
     if (item.deepResearch && item.deepResearch.status === "COMPLETE") continue;
     if (researchedCount >= 5) break;
 
-    let searchResults = [];
+    let searchResults: any[] = [];
     if (exaKey && exaKey.trim()) {
       try {
         const q = `"${item.company}" ("${item.founder}" OR founder OR CEO) launch`;
@@ -550,7 +550,7 @@ if (action === "discover") {
     placesKey = await secrets.get("GOOGLE_PLACES_API_KEY");
   } catch(e) {}
 
-  const realFounders = [];
+  const realFounders: any[] = [];
 
   // 1. Live Exa Search (Web, YC launches, Product Hunt)
   if (exaKey && exaKey.trim()) {
@@ -719,7 +719,7 @@ if (action === "discover") {
     }
   }
 
-  const added = [];
+  const added: any[] = [];
   for (const item of realFounders) {
     if (added.length >= count) break;
     const cleanComp = item.company.trim();
@@ -870,7 +870,7 @@ if (action === "create_funnel_and_outreach") {
           return { ok: false, error: resObj.error.message || String(resObj.error) };
         }
         mcpJobId = resObj.jobId || resObj.job_id || resObj.id || null;
-        const candidateUrl = resObj.shareUrl || resObj.pageUrl || resObj.url || (resObj.pieces && resObj.pieces.find(pc => pc.url)?.url) || null;
+        const candidateUrl = resObj.shareUrl || resObj.pageUrl || resObj.url || (resObj.pieces && resObj.pieces.find((pc: any) => pc.url)?.url) || null;
         if (candidateUrl && !candidateUrl.includes("/before/")) {
           pageUrl = candidateUrl;
         }
@@ -878,7 +878,7 @@ if (action === "create_funnel_and_outreach") {
           p.pieces = resObj.pieces;
         }
       }
-    } catch(err) {
+    } catch(err: any) {
       log("P&R MCP error:", String(err));
       return { ok: false, error: "P&R MCP connection failed: " + err.message };
     }
@@ -987,7 +987,7 @@ if (action === "poll_before_status") {
 
       const resObj = extractMcpPayload(resp);
 
-      const candidateUrl = resObj?.shareUrl || resObj?.pageUrl || resObj?.url || (resObj?.pieces && resObj.pieces.find(pc => pc.url)?.url) || null;
+      const candidateUrl = resObj?.shareUrl || resObj?.pageUrl || resObj?.url || (resObj?.pieces && resObj.pieces.find((pc: any) => pc.url)?.url) || null;
       if (resObj && (resObj.status === "done" || resObj.done) && candidateUrl && !candidateUrl.includes("/before/")) {
         const liveUrl = candidateUrl;
         p.pnrUrl = liveUrl;

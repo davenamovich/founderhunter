@@ -11,14 +11,14 @@ declare function log(...values: any[]): void;
 
 /** Per-app key/value store (persists across runs and instances). */
 declare const appKV: {
-  get(key: string): Promise<any>;
-  set(key: string, value: any): Promise<any>;
-  delete?(key: string): Promise<any>;
+  get<T = any>(key: string): Promise<T | null>;
+  set(key: string, value: unknown): Promise<unknown>;
+  delete?(key: string): Promise<unknown>;
 };
 
 /** Encrypted app secrets, configured in the Bankr app settings. */
 declare const secrets: {
-  get(name: string): Promise<string | null | undefined>;
+  get(name: string): Promise<string | null>;
 };
 
 /** HTTP helper available inside the sandbox. */
@@ -40,8 +40,8 @@ interface BankrHttpRequest {
 /** The Bankr host bridge exposed to both the dashboard and the scripts. */
 declare const bankr: {
   appKV: {
-    get(key: string): Promise<any>;
-    set(key: string, value: any): Promise<any>;
+    get<T = any>(key: string): Promise<T | null>;
+    set(key: string, value: unknown): Promise<unknown>;
   };
   fetchHttp(request: BankrHttpRequest): Promise<any>;
   invokeScript(script: string, args?: Record<string, any>): Promise<any>;

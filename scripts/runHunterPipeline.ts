@@ -27,7 +27,7 @@ if (mode === "clear") {
   return { ok: true, cleared: true, metrics: emptyMetrics };
 }
 
-let prospects = await appKV.get("prospects_snapshot") || [];
+let prospects: Prospect[] = await appKV.get<Prospect[]>("prospects_snapshot") || [];
 let metrics = await appKV.get("metrics_snapshot") || {
   discovered: 0, qualified: 0, pagesCreated: 0, emailsDrafted: 0,
   emailsSent: 0, dmsSent: 0, repliesReceived: 0, meetingsBooked: 0,

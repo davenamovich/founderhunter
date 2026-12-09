@@ -25,7 +25,7 @@ if (action === 'status') {
       billing: billingRes,
       instances: instances
     };
-  } catch (err) {
+  } catch (err: any) {
     return { ok: false, error: err.message };
   }
 }
@@ -39,7 +39,7 @@ if (action === 'start_instance') {
       headers: { 'Authorization': 'Bearer ' + key }
     });
     return { ok: true, result: res };
-  } catch (err) {
+  } catch (err: any) {
     return { ok: false, error: err.message };
   }
 }
@@ -83,7 +83,7 @@ if (action === 'dispatch_deep_research') {
       prospectId: prospect.id,
       status: 'dispatched_to_cloud'
     };
-  } catch (err) {
+  } catch (err: any) {
     return { ok: false, error: err.message };
   }
 }
@@ -102,7 +102,7 @@ if (action === 'cloud_scout_hunt') {
       instanceId: target ? target.id : 'cloud-agent-active',
       message: 'Cloud Scout job scheduled on Agent37 persistent worker'
     };
-  } catch (err) {
+  } catch (err: any) {
     return { ok: false, error: err.message };
   }
 }

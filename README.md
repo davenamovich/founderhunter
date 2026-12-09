@@ -14,6 +14,7 @@ three sandbox scripts that the Bankr runtime schedules and executes.
 | `scripts/manageProspect.ts` | The engine: discovery, enrichment, research, `/before` page generation, outreach drafting/sending, reply classification. |
 | `scripts/agent37Worker.ts` | Agent37 cloud sandbox control — billing/instance status, starting instances, dispatching deep-research jobs to a persistent worker. |
 | `types/bankr-runtime.d.ts` | Ambient declarations for the globals the sandbox injects (`args`, `appKV`, `secrets`, `http`, `bankr`, `log`). |
+| `types/models.d.ts` | Global `Prospect` interface for the records persisted in `appKV`. |
 | `tools/typecheck.mjs` | Typecheck harness (see [Typecheck](#typecheck)). |
 | `.github/workflows/typecheck.yml` | CI: runs the typecheck on every push to `main` and every PR. |
 
@@ -102,12 +103,13 @@ with the ambient declarations. This is what makes the check possible at all: raw
 rejects the top-level `await`/`return` (TS1108) and would treat the three files as one
 global scope, where their top-level `const action` declarations collide.
 
-Scope note: `tsconfig.json` uses `"strict": false`. The scripts are untyped sandbox code
-written against `any`-shaped API responses, so strict mode produces a long list of
-inference cascades rather than real bugs. The check catches what has actually broken in
-practice — syntax errors, undeclared identifiers (this is how the injected `log` helper was
-found), wrong call signatures. Tightening to `"strict": true` would mean annotating
-`manageProspect.ts`; that is a deliberate follow-up, not an accident.
+`tsconfig.json` runs in full `strict` mode. Getting there meant annotating the data that
+flows through the scripts: `types/models.d.ts` declares a global `Prospect` interface
+(identity fields typed, provider-specific fields behind an index signature), the persisted
+prospect snapshot is read as `Prospect[]` in both scripts that touch it, and the values that
+really are dynamic — raw Exa/Hunter/Places/MCP responses, `catch` bindings, `pieces` from the
+P&R MCP — are explicitly `any` at the boundary rather than silently inferred. There are no
+`@ts-ignore` comments and no relaxed compiler flags.
 
 CI runs the same command on Node 20 via `.github/workflows/typecheck.yml`.
 
