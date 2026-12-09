@@ -1,0 +1,27 @@
+# Normalize all text files to LF in the repository, regardless of the
+# platform the code was checked out on. Working-tree line endings are LF too,
+# so Windows and macOS/Linux checkouts stay byte-identical.
+* text=auto eol=lf
+
+# Source and config files that must always be text
+*.ts   text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+# Binary files: never attempt text conversion or diffs
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.pdf   binary
