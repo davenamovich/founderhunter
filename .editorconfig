@@ -1,0 +1,21 @@
+# Keep working copies identical on every OS.
+#
+# .gitattributes already forces LF on checkout and in the repository. This file
+# covers the other half: editors on Windows default to CRLF, so without it a
+# save puts CRLF back into the working tree and the next diff looks churned.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+# Markdown uses two trailing spaces for a hard line break.
+trim_trailing_whitespace = false
+
+[*.{yml,yaml}]
+indent_size = 2

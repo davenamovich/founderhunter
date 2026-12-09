@@ -27,6 +27,11 @@ npm install
 npm run typecheck
 ```
 
+Line endings: `.gitattributes` normalizes every text file to LF in both the repository and
+the working tree, so a Windows checkout matches macOS/Linux byte for byte and no
+`core.autocrlf` setting is needed. `.editorconfig` covers the other half — editors saving LF
+instead of CRLF.
+
 There is no build step and no dev server: `index.html` is the app. The dashboard guards on
 `window.bankr` at every call site, so opening the file directly in a browser works but
 shows an empty dashboard — data and scripts only exist inside the Bankr host. To exercise
